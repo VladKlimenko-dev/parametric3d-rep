@@ -222,12 +222,20 @@ public sealed class FacetedSurface : ISurface3, Topology.IFreezable
         // Щепки (нулевая площадь) НЕ отбрасываются: по ним считается парность сторон в
         // проверках замкнутости — без них защитная проверка видит открытые рёбра и
         // откатывает рез.
-        foreach (var (a, b, c) in Facets)
+        for (int fi = 0; fi < Facets.Count; fi++)
         {
+            var (a, b, c) = Facets[fi];
             if (a == b || b == c || c == a) continue;
             Vector3d n = Vector3d.Cross(b - a, c - a);
             n = n.LengthSquared > 1e-24 ? n.Normalized() : Vector3d.UnitZ;
-            mb.AddTriangle(mb.AddVertex(a, n), mb.AddVertex(b, n), mb.AddVertex(c, n));
+            int i0 = mb.AddVertex(a, n), i1 = mb.AddVertex(b, n), i2 = mb.AddVertex(c, n);
+            if (BoundaryTags.Count == Facets.Count * 3)
+            {
+                mb.TagBoundaryVertex(i0, BoundaryTags[3 * fi]);
+                mb.TagBoundaryVertex(i1, BoundaryTags[3 * fi + 1]);
+                mb.TagBoundaryVertex(i2, BoundaryTags[3 * fi + 2]);
+            }
+            mb.AddTriangle(i0, i1, i2);
         }
     }
 
@@ -334,6 +342,12 @@ public sealed class FacetedSurface : ISurface3, Topology.IFreezable
                 if (a == b || b == c || c == a) continue;
                 var nn = cache!.N;
                 int j0 = mb.AddVertex(a, nn[3 * fi]), j1 = mb.AddVertex(b, nn[3 * fi + 1]), j2 = mb.AddVertex(c, nn[3 * fi + 2]);
+                if (BoundaryTags.Count == shown.Count * 3)
+                {
+                    mb.TagBoundaryVertex(j0, BoundaryTags[3 * fi]);
+                    mb.TagBoundaryVertex(j1, BoundaryTags[3 * fi + 1]);
+                    mb.TagBoundaryVertex(j2, BoundaryTags[3 * fi + 2]);
+                }
                 mb.AddTriangle(j0, j1, j2);
                 continue;
             }
@@ -373,6 +387,12 @@ public sealed class FacetedSurface : ISurface3, Topology.IFreezable
             int i0 = mb.AddVertex(a, na);
             int i1 = mb.AddVertex(b, nb);
             int i2 = mb.AddVertex(c, nc);
+            if (BoundaryTags.Count == shown.Count * 3)
+            {
+                mb.TagBoundaryVertex(i0, BoundaryTags[3 * fi]);
+                mb.TagBoundaryVertex(i1, BoundaryTags[3 * fi + 1]);
+                mb.TagBoundaryVertex(i2, BoundaryTags[3 * fi + 2]);
+            }
 
             mb.AddTriangle(i0, i1, i2);
         }

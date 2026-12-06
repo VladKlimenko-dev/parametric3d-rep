@@ -70,12 +70,12 @@ public static class ImportHeal
                 }
         double maxGap = 0; int snapped = 0; string? problem = null;
         var touched = new HashSet<TFace>(ReferenceEqualityComparer.Instance);
-        foreach (var (v, fs) in facesOf)
+undefined
         {
             double g = fs.Max(f => Gap(f, v.P));
             maxGap = Math.Max(maxGap, g);
             if (g <= 1e-9) continue;
-            if (g > budget) { problem ??= $"a vertex is {g:G3} mm off its faces (budget {budget:G3} mm) at ({v.P.X:0.###}, {v.P.Y:0.###}, {v.P.Z:0.###}), faces {string.Join("/", fs.Select(x => $"{GeometryAudit.AuthoritativeSurface(x)?.GetType().Name}:{Gap(x, v.P):G3}"))}"; continue; }
+undefined
             var pls = fs.Select(PlaneOf).ToList();
             var edges = b.Edges.Where(e => ReferenceEquals(e.V0, v) || ReferenceEquals(e.V1, v)).ToList();
             if (pls.Any(x => x == null) || edges.Any(e => e.Curve is not LineCurve3)) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
