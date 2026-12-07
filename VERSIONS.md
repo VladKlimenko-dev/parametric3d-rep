@@ -3,6 +3,51 @@
 Каждая публикация — отдельный коммит ветки `main`. Скачать любую версию целиком (архив ZIP) — по ссылке в столбце «Архив»;
 последняя версия — на странице репозитория: Code → Download ZIP. Список дополняется при каждой публикации, новые — сверху.
 
+## GOAL и SUB-GOALS
+
+**GOAL:** Создать профессиональное приложение параметрического 3D-моделирования, сопоставимое по скорости и качеству с SolidWorks, Creo Parametric и Plasticity.  
+Метрики зрелости: ≥90% SLDPRT pass rate (strict meshing), boolean speed ≥75% Parasolid baseline, shell/draft на concave/offset-vertex случаях, стабильный NURBS meshing, полный UI-корпус без crash при нагрузке.
+
+**SUB-GOALS:**
+
+### SG-1: SLDPRT Import Stability (0→90%+)
+- 32/95 strict failures → open edges from vertex snap budget
+- Target: <10 failures at 0.02mm budget; reduce mesh-open edge count to <5%
+- Fix: NURBS trimmed-surface tessellation quality, tolerance propagation through import chain
+- Files: `ImportHeal.cs`, `SldprtFile.cs`, kernel meshing paths for NURBS/trimmed surfaces
+
+### SG-2: Kernel Robustness — Boolean & Shell/Draft
+- General boolean speed ~45-60% of Parasolid; concave shell rejected on offset-vertex cases
+- Target: boolean speed ≥75% Parasolid; cover concave/offset-vertex shell; non-planar draft neighbours
+- Files: `BooleanOp.cs`, shell routes (concave offset-vertex cases), draft for non-planar
+
+### SG-3: Meshing Quality & Determinism
+- Display mesh good for quadrics, NURBS mesh slower; export meshes have open edges
+- Target: watertight STL/OBJ from every feature body within 1e-5 volume tolerance
+- Files: NURBS mesh path, tessellation stages, vertex welding budget
+
+### SG-4: Performance Optimization
+- General boolean 1.6x slower than OCCT; body-cache write ~34-44ms for 1.7MB
+- Target: boolean ≤OCCT time; cache throughput ≥500 KB/s; UI responsiveness <50ms
+- Profile: identify hot paths in SSI, BooleanOp, NURBS meshing
+
+### SG-5: FEA / Analysis Mesh Generation
+- `AnalysisMesher`/`TetMesher` exist but not integrated with CAD boundary semantics
+- Target: pass geometry boundary with orientation, face/region IDs, units to mesh generator
+- Files: `AnalysisMesher`, `TetMesher`, `FeaRemesh.cs` — adapt for volume mesh output
+
+### SG-6: UI & Display Stability Under Load
+- Main window, GL, selection, dimensions, drawings need stress testing
+- Target: zero crashes under load (100+ feature tree rebuilds, large assemblies)
+- Files: `ModelViewport`, sketch selection/dimensions, drawing canvas, assembly view
+
+### SG-7: Thread Standard Coverage & Integration
+- 309 nominal types in CSV; missing tolerance fields, full size range
+- Target: all GOST/ISO thread sizes with tolerance tables; internal/conical/thread-start variants
+- Files: `ThreadOp*.cs`, `Model/Threads`, table data, RH/LH/double-start
+
+## Версии (краткая история)
+
 | Версия | Дата | Коммит | Архив | Что сделано |
 |---|---|---|---|---|
 | k185 | 2026-11-09 | [`7ee34e4`](https://github.com/VladKlimenko-dev/parametric3d-rep/commit/7ee34e4) | [zip](https://github.com/VladKlimenko-dev/parametric3d-rep/archive/7ee34e4.zip) | корпус SolidWorks: годных 198 из 412 (было 173), превышений времени 8 (было 14), открытых рёбер 84 (было 122); изображение в эскизе: колесо, буфер обмена, под линиями, инверсия; выносные линии размеров; формулы размеров в единицах детали; архив ядра k184 — `archive/` |
