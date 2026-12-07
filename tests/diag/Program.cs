@@ -66,9 +66,9 @@ static class P
         BooleanOp.MeshDebug = m => Console.WriteLine("MESHDEBUG " + m);
         var sw0=System.Diagnostics.Stopwatch.StartNew(); BooleanOp.MeshExactlySolid(s,w); Console.WriteLine($"second mesh call ms={sw0.Elapsed.TotalMilliseconds}");
         Report("S3b facets(post)",faces,f=>((FacetedSurface)f.Surface).Facets);
-        Report("S4 display(double)",faces,f=>((FacetedSurface)f.Surface).Display??((FacetedSurface)f.Surface).Facets);
-        foreach(var f in faces){var fs=(FacetedSurface)f.Surface; var L=fs.Display??fs.Facets;
-          foreach(var (A,B,C) in L){
+        Report("S4 display(double)",faces,f=>{var fs=(FacetedSurface)f.Surface;var d=fs.Display;return d!=null?(IReadOnlyList<(Vector3d A,Vector3d B,Vector3d C)>)d:(IReadOnlyList<(Vector3d A,Vector3d B,Vector3d C)>)fs.Facets;});
+        foreach(var f in faces){var fs=(FacetedSurface)f.Surface; var L=(IReadOnlyList<(Vector3d A,Vector3d B,Vector3d C)>)((fs.Display!=null)?fs.Display:fs.Facets);
+          foreach((Vector3d A,Vector3d B,Vector3d C) in L){
             Vector3d F(Vector3d q)=>new Vector3d((float)q.X,(float)q.Y,(float)q.Z);
             var qd=new TriangleQuality(A,B,C); var qf=new TriangleQuality(F(A),F(B),F(C));
             bool drop=qf.Area<=0||qf.MinAngle<=1e-9; bool fdup=F(A)==F(B)||F(B)==F(C)||F(C)==F(A);
@@ -86,7 +86,7 @@ static class P
         var r2=Soup(FT(R5)); Console.WriteLine($"S5 float mesh 1e-5 rounding weld (speed test): bad={r2.bad} nonOpposed={r2.nonOpposed}");
         foreach(var x in r2.samples.Take(12))Console.WriteLine("   "+x);
     }
-    static void Report(string name,List<TFace> faces,Func<TFace,List<(Vector3d A,Vector3d B,Vector3d C)>> get)
+    static void Report(string name,List<TFace> faces,Func<TFace,System.Collections.Generic.IEnumerable<(Vector3d A,Vector3d B,Vector3d C)>> get)
     {
         string K(Vector3d p)=>$"{p.X:R}:{p.Y:R}:{p.Z:R}";
         var tris=faces.SelectMany(f=>get(f).Select(t=>(K(t.A),K(t.B),K(t.C),f.Id))).ToList();

@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Parametric3D.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/a01/">
+    <Project Path="tests/a01/FixChecks.csproj" />
+  </Folder>
+  <Folder Name="/tests/a03/">
+    <Project Path="tests/a03/ExactChecks.csproj" />
+  </Folder>
+  <Folder Name="/tests/a04/">
+    <Project Path="tests/a04/CylinderChecks.csproj" />
+  </Folder>
+  <Folder Name="/tests/diag/">
+    <Project Path="tests/diag/Diag.csproj" />
+  </Folder>
+  <Folder Name="/tests/k01/">
+    <Project Path="tests/k01/K01Checks.csproj" />
+  </Folder>
+</Solution>
