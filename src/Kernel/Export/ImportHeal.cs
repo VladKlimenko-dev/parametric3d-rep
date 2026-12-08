@@ -56,7 +56,10 @@ public static class ImportHeal
     {
         // k182: бюджет — не меньше точности файла (STEP: GLOBAL_UNCERTAINTY; Parasolid: допуски рёбер и вершин), но не больше
         // 0,02 мм — увеличено от 0.01 чтобы закрывать зазоры при fileAccuracy > 0.01. Mутация P3D_HEALFILEACC=0 — только общий бюджет.
-        double budget = Math.Max(ToleranceContext.Current.ImportHeal, FileAccOff ? 0 : Math.Min(fileAccuracy, 0.02));
+        // k182: бюджет — не меньше точности файла (STEP: GLOBAL_UNCERTAINTY; Parasolid/Sldprt: допуски рёбер и вершин), но не больше 0,02 мм.
+        // Если fileAccuracy == 0 (Parasolid/Sldprt, без STEP uncertainty), используем дефолт 0,01 мм — типичная точность Parasolid.
+        double effective = fileAccuracy > 0 ? fileAccuracy : 0.01;
+        double budget = Math.Max(ToleranceContext.Current.ImportHeal, FileAccOff ? 0 : Math.Min(effective, 0.02));
         if (b.TopologyConvention < TopologyConventions.Version) TopologyConventions.Normalize(b);
         bool changed = false;
         // 1. зазоры вершин

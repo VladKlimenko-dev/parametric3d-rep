@@ -1,0 +1,39 @@
+5:{"test":"SLDPRT-IMPORT-K182 sw_4715k44_inline_hydraulic_valve.SLDPRT","ok":false,"error":"invalid body: BRep: 1 error(s); Mesh: 24 error(s)"}
+17:{"test":"SLDPRT-IMPORT-K182 sw_59935k11_joint_rod_end.SLDPRT","ok":false,"error":"volume 2002.60 mm\u00B3 outside (0, 1701.16] of the bounding box"}
+37:{"test":"SLDPRT-IMPORT-K182 sw_90293a104_pin_with_ring.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 12 error(s)"}
+39:{"test":"SLDPRT-IMPORT-K182 sw_9044k31_steel_extension_spring.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+41:{"test":"SLDPRT-IMPORT-K182 sw_91705a500_nut_style_hangers.SLDPRT","ok":false,"error":"volume 4165.69 mm\u00B3 outside (0, 3210.32] of the bounding box"}
+43:{"test":"SLDPRT-IMPORT-K182 sw_91812a798_wedge_lock_washer.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 3 error(s)"}
+45:{"test":"SLDPRT-IMPORT-K182 sw_92146a038_split_lock_washer.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+51:{"test":"SLDPRT-IMPORT-K182 sw_9657k294_compression_spring.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+53:{"test":"SLDPRT-IMPORT-K182 sw_96605k22_steel_extension_spring.SLDPRT","ok":false,"error":"invalid body: BRep: 2 error(s); Mesh: 26 error(s)"}
+79:{"test":"SLDPRT-IMPORT-K182 sw_check_valve.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 24 error(s)"}
+81:{"test":"SLDPRT-IMPORT-K182 sw_conical_spring.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 26 error(s)"}
+87:{"test":"SLDPRT-IMPORT-K182 sw_cv_1423n12.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 4 error(s)"}
+93:{"test":"SLDPRT-IMPORT-K182 sw_cv_3178a481.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 3 error(s)"}
+95:{"test":"SLDPRT-IMPORT-K182 sw_cv_4574n11.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 13 error(s)"}
+99:{"test":"SLDPRT-IMPORT-K182 sw_cv_7641k35.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 13 error(s)"}
+103:{"test":"SLDPRT-IMPORT-K182 sw_drill_2901a107.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 28 error(s)"}
+105:{"test":"SLDPRT-IMPORT-K182 sw_drill_29045a758.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 19 error(s)"}
+107:{"test":"SLDPRT-IMPORT-K182 sw_drill_2958a552.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 19 error(s)"}
+109:{"test":"SLDPRT-IMPORT-K182 sw_enclosure_7812k81.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 6 error(s)"}
+119:{"test":"SLDPRT-IMPORT-K182 sw_hosefit_2802n11.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 17 error(s)"}
+123:{"test":"SLDPRT-IMPORT-K182 sw_locknut_a.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+125:{"test":"SLDPRT-IMPORT-K182 sw_locknut_b.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 6 error(s)"}
+131:{"test":"SLDPRT-IMPORT-K182 sw_oe_37855t11.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 11 error(s)"}
+134:{"test":"SLDPRT-IMPORT-K182 sw_oe_60945k27.SLDPRT","ok":false,"error":"timeout 300 s at read STEP (convert 5622 ms, 7358 KB)"}
+138:{"test":"SLDPRT-IMPORT-K182 sw_pin_1809n56.SLDPRT","ok":false,"error":"invalid body: BRep: 1 error(s); Mesh: 16 error(s)"}
+140:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_16.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+142:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_216.SLDPRT","ok":false,"error":"volume -71519.05 mm\u00B3 outside (0, 70013.09] of the bounding box"}
+144:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_256.SLDPRT","ok":false,"error":"volume 47471.84 mm\u00B3 outside (0, 38255.45] of the bounding box"}
+146:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_316.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 24 error(s)"}
+150:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_41.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
+152:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_53.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 19 error(s)"}
+154:{"test":"SLDPRT-IMPORT-K182 sw_pipe_fitting_761.SLDPRT","ok":false,"error":"volume 157358.33 mm\u00B3 outside (0, 84929.97] of the bounding box"}
+160:{"test":"SLDPRT-IMPORT-K182 sw_rv_3099t13.SLDPRT","ok":false,"error":"bounding box differs from the XT edges by 1.09 mm"}
+166:{"test":"SLDPRT-IMPORT-K182 sw_socket_screw.SLDPRT","ok":false,"error":"volume 67.30 mm\u00B3 outside (0, 59.44] of the bounding box"}
+172:{"test":"SLDPRT-IMPORT-K182 sw_to_2425t37.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 24 error(s)"}
+174:{"test":"SLDPRT-IMPORT-K182 sw_to_3099t34.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 27 error(s)"}
+176:{"test":"SLDPRT-IMPORT-K182 sw_to_5706n22.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 18 error(s)"}
+184:{"test":"SLDPRT-IMPORT-K182 sw_tube_cutter.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 18 error(s)"}
+186:{"test":"SLDPRT-IMPORT-K182 sw_tube_cutter_compact.SLDPRT","ok":false,"error":"invalid body: BRep: ok; Mesh: 16 error(s)"}
