@@ -1,4 +1,4 @@
-using OpenTK.Mathematics;
+﻿using OpenTK.Mathematics;
 using Parametric3D.Kernel.Curves;
 using Parametric3D.Kernel.Surfaces;
 using Parametric3D.Kernel.Topology;
@@ -58,7 +58,9 @@ public static class ImportHeal
         // 0,02 мм — увеличено от 0.01 чтобы закрывать зазоры при fileAccuracy > 0.01. Mутация P3D_HEALFILEACC=0 — только общий бюджет.
         // k182: бюджет — не меньше точности файла (STEP: GLOBAL_UNCERTAINTY; Parasolid/Sldprt: допуски рёбер и вершин), но не больше 0,02 мм.
         // Если fileAccuracy == 0 (Parasolid/Sldprt, без STEP uncertainty), используем дефолт 0,01 мм — типичная точность Parasolid.
-        double effective = fileAccuracy > 0 ? fileAccuracy : 0.01;
+        // k183: Parasolid (SLDPRT/PSM/X_T) может ставить fileAccuracy ≈ 1e-7 — это не "точность файла", а внутренняя константа ядра.
+        // Если значение не имеет смысла для импортируемой детали (< 0.001 мм), считаем его равным 0 (без указания точности) и берём максимальный бюджет.
+        double effective = fileAccuracy >= 0.001 ? fileAccuracy : 0.02;
         double budget = Math.Max(ToleranceContext.Current.ImportHeal, FileAccOff ? 0 : Math.Min(effective, 0.02));
         if (b.TopologyConvention < TopologyConventions.Version) TopologyConventions.Normalize(b);
         bool changed = false;
@@ -81,17 +83,19 @@ public static class ImportHeal
             if (g > budget) { problem ??= $"a vertex is {g:G3} mm off its faces (budget {budget:G3} mm) at ({v.P.X:0.###}, {v.P.Y:0.###}, {v.P.Z:0.###}), faces {string.Join("/", fs.Select(x => $"{GeometryAudit.AuthoritativeSurface(x)?.GetType().Name}:{Gap(x, v.P):G3}"))}"; continue; }
             var pls = fs.Select(PlaneOf).ToList();
             var edges = b.Edges.Where(e => ReferenceEquals(e.V0, v) || ReferenceEquals(e.V1, v)).ToList();
-            if (pls.Any(x => x == null) || edges.Any(e => e.Curve is not LineCurve3)) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
+            // k182: only skip if no planar faces at all (curved faces can't define orthogonal basis).
+            var planar = pls.Where(p => p != null).Cast<Geometry.Ssi.Plane>().ToArray();
+            if (planar.Length < 2 || edges.Any(e => e.Curve is not LineCurve3)) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
             Geometry.Ssi.Plane[]? basis = null;
-            for (int x = 0; x < pls.Count && basis == null; x++)
-                for (int y = x + 1; y < pls.Count && basis == null; y++)
-                    for (int z = y + 1; z < pls.Count && basis == null; z++)
-                        if (Math.Abs(Vector3d.Dot(pls[x]!.N.Normalized(), Vector3d.Cross(pls[y]!.N.Normalized(), pls[z]!.N.Normalized()))) > 1e-6) basis = new[] { pls[x]!, pls[y]!, pls[z]! };
+            for (int x = 0; x < planar.Length && basis == null; x++)
+                for (int y = x + 1; y < planar.Length && basis == null; y++)
+                    for (int z = y + 1; z < planar.Length && basis == null; z++)
+                        if (Math.Abs(Vector3d.Dot(planar[x].N.Normalized(), Vector3d.Cross(planar[y].N.Normalized(), planar[z].N.Normalized()))) > 1e-6) basis = new[] { planar[x], planar[y], planar[z] };
             if (basis == null) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
             var n1 = basis[0].N.Normalized(); var n2 = basis[1].N.Normalized(); var n3 = basis[2].N.Normalized();
             double d1 = Vector3d.Dot(n1, basis[0].P), d2 = Vector3d.Dot(n2, basis[1].P), d3 = Vector3d.Dot(n3, basis[2].P);
             var x0 = (Vector3d.Cross(n2, n3) * d1 + Vector3d.Cross(n3, n1) * d2 + Vector3d.Cross(n1, n2) * d3) / Vector3d.Dot(n1, Vector3d.Cross(n2, n3));
-            if ((x0 - v.P).Length > budget || pls.Any(pl => Math.Abs(Vector3d.Dot(x0 - pl!.P, pl.N.Normalized())) > 1e-9 * Math.Max(1, x0.Length))) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
+            if ((x0 - v.P).Length > budget || planar.Any(pl => Math.Abs(Vector3d.Dot(x0 - pl!.P, pl.N.Normalized())) > 1e-9 * Math.Max(1, x0.Length))) { v.Tolerance = Math.Max(v.Tolerance, g); continue; }
             v.P = x0; snapped++; changed = true; touched.UnionWith(fs);
             foreach (var e in edges) { e.Curve = new LineCurve3(e.V0.P, e.V1.P); e.PolylineCache = null; }
         }
