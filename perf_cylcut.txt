@@ -1,0 +1,1 @@
+{"runtime":".NET 8.0.34","cpu":20,"os":"Microsoft Windows 10.0.26300","args":["perf","boolean-cylcut"]}
